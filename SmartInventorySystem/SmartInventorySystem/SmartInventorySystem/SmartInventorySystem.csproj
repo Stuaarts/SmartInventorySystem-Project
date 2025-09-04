@@ -1,0 +1,89 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Azure.Core" Version="1.45.0" />
+      <PackageReference Include="Azure.Identity" Version="1.13.2" />
+      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.1" />
+      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="9.0.1" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.1" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.1">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.1" />
+      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.Design" Version="1.1.0" />
+      <PackageReference Include="SendGrid" Version="9.29.3" />
+      <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+      <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+      <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Areas\Admin\Views\Shared\" />
+      <Folder Include="Logs\" />
+      <Folder Include="wwwroot\images\products\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Shared\Error.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Shared\_Layout.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Shared\_ValidationScriptsPartial.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\_ViewImports.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\_ViewStart.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Admin\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Admin\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Category\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Category\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Category\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Category\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Home\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Home\Privacy.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Home\Welcome.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Order\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Order\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Order\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Product\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Product\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Product\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Product\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\ProjectManagement\Views\Product\LowStock.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Product\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Product\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Product\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Product\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Product\LowStock.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Order\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Order\Details.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Order\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Category\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Category\Delete.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Category\Edit.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Category\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Seller\Views\Profile\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Customer\Views\Profile\Index.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Areas\Seller\Views\Category\Create.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Category\Delete.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Category\Edit.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Category\Index.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Order\Create.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Order\Details.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Order\Index.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Product\Create.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Product\Delete.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Product\Edit.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Product\Index.cshtml" />
+      <AdditionalFiles Include="Areas\Seller\Views\Product\LowStock.cshtml" />
+    </ItemGroup>
+
+</Project>

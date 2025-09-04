@@ -1,0 +1,28 @@
+﻿@page
+@model SmartInventorySystem.Areas.Identity.Pages.Account.RegisterConfirmationModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Register confirmation";
+}
+
+<h1>Thanks for registering!</h1>
+
+<p>We’ve sent a confirmation link to <strong>@Model.Email</strong>.</p>
+
+@if (!Model.DisplayConfirmAccountLink)
+{
+    <p>
+        Please check your email and confirm your account before you log in. If you haven't received
+        the email in a few minutes, check your spam or junk folder.
+    </p>
+}
+else
+{
+    <p>
+        Since this is a development environment, you can <a asp-page="/Account/ConfirmEmail"
+                                                            asp-route-email="@Model.Email" asp-route-code="@Model.EmailConfirmationUrl">
+            click here to confirm now
+        </a>.
+    </p>
+}
+

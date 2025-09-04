@@ -1,0 +1,17 @@
+﻿@model SmartInventorySystem.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Admin Profile";
+}
+
+<h2 class="text-center">Admin Profile</h2>
+
+<div class="profile-container text-center">
+    <div class="profile-avatar mb-3">
+        <img src="~/images/default-avatar.jpg" alt="Admin Profile" style="max-width:150px; border-radius:50%;" />
+    </div>
+    <div class="profile-info">
+        <h3>Admin Account</h3>
+        <p>Email: @Model.Email</p>
+    </div>
+</div>

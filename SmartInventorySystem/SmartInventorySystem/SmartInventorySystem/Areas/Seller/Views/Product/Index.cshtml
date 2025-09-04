@@ -1,0 +1,117 @@
+@model IEnumerable<SmartInventorySystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+
+@if (ViewData["LowStockWarning"] != null)
+{
+    <div class="alert alert-warning">
+        @ViewData["LowStockWarning"]
+    </div>
+}
+
+<form method="get">
+    <div class="form-group">
+        <input type="text" name="search" value="@Context.Request.Query["search"]" placeholder="Search by name..." class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Category:</label>
+        <select name="categoryId" class="form-control">
+            <option value="">All</option>
+            @if (ViewData["Categories"] != null)
+            {
+                @foreach (var category in ViewData["Categories"] as SelectList)
+                {
+                    <option value="@category.Value" selected="@(Context.Request.Query["categoryId"] == category.Value ? "selected" : null)">
+                        @category.Text
+                    </option>
+                }
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Sort by:</label>
+        <select name="sortOrder" class="form-control">
+            <option value="">Default</option>
+            <option value="name" selected="@(Context.Request.Query["sortOrder"] == "name" ? "selected" : null)">Name (A-Z)</option>
+            <option value="name_desc" selected="@(Context.Request.Query["sortOrder"] == "name_desc" ? "selected" : null)">Name (Z-A)</option>
+            <option value="price_asc" selected="@(Context.Request.Query["sortOrder"] == "price_asc" ? "selected" : null)">Price (Low to High)</option>
+            <option value="price_desc" selected="@(Context.Request.Query["sortOrder"] == "price_desc" ? "selected" : null)">Price (High to Low)</option>
+            <option value="stock_asc" selected="@(Context.Request.Query["sortOrder"] == "stock_asc" ? "selected" : null)">Stock (Low to High)</option>
+            <option value="stock_desc" selected="@(Context.Request.Query["sortOrder"] == "stock_desc" ? "selected" : null)">Stock (High to Low)</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Apply</button>
+</form>
+
+<a asp-action="Create" class="btn btn-success mt-2">Add Product</a>
+
+<table class="table mt-3">
+    <thead>
+    <tr>
+        <th>
+            <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]">Name</a>
+        </th>
+        <th>Category</th>
+        <th>
+            <a asp-action="Index" asp-route-sortOrder="@ViewData["PriceSortParam"]">Price</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-sortOrder="@ViewData["StockSortParam"]">Stock</a>
+        </th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var product in Model)
+    {
+        <tr class="@(product.StockQuantity == 0 ? "table-dark text-white" : product.StockQuantity < 10 ? "table-warning" : "")">
+            <td>@product.Name</td>
+            <td>@(product.Category != null ? product.Category.Name : "Uncategorized")</td>
+            <td>@product.Price.ToString("C")</td>
+            <td>
+                @product.StockQuantity
+                @if (product.StockQuantity == 0)
+                {
+                    <span class="badge bg-danger">Out of Stock</span> 
+                }
+                else if (product.StockQuantity < 10)
+                {
+                    <span class="badge bg-warning">Low Stock</span> 
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger btn-sm">Delete</a>
+
+                @if (product.StockQuantity <= 10) 
+                {
+                    <form asp-action="RestockProduct" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@product.Id" />
+                        <input type="number" name="quantity" min="1" placeholder="Qty" class="form-control d-inline w-50" required />
+                        <button type="submit" class="btn btn-success btn-sm mt-1">Restock</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+
+
+

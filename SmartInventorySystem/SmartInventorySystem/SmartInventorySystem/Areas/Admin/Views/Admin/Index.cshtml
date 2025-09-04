@@ -1,0 +1,35 @@
+﻿@model SmartInventorySystem.Models.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+<hr/>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-center mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Products</h5>
+                <a asp-action="ManageProducts" class="btn btn-primary">Manage Products</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Orders</h5>
+                <a asp-action="ManageOrders" class="btn btn-secondary">Manage Orders</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Users</h5>
+                <a asp-action="ManageUsers" class="btn btn-info">Manage Users</a>
+            </div>
+        </div>
+    </div>
+</div>

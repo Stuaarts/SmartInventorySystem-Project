@@ -1,0 +1,15 @@
+﻿@model SmartInventorySystem.Models.Product  
+
+<h2>Product Details</h2>
+
+<p>Id: @Model.Id</p>
+<p>Name: @Model.Name</p>
+<p>Price: @Model.Price</p>
+<p>Stock: @Model.StockQuantity</p>
+
+<form asp-action="AddToCart" method="post">
+    <input type="hidden" name="productId" value="@Model.Id" />
+    <label>Quantity:</label>
+    <input type="number" name="quantity" value="1" min="1" />
+    <button type="submit" class="btn btn-primary">Add to Cart</button>
+</form>

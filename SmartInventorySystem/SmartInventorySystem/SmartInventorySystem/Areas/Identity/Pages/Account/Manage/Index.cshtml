@@ -1,0 +1,45 @@
+﻿@page
+@model SmartInventorySystem.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Manage Profile";
+}
+
+<div class="container my-4">
+    <h2>Manage Profile</h2>
+    <partial name="_StatusMessage" />
+    <div class="row">
+        <div class="col-md-3 text-center">
+            <img src="@Model.ProfilePictureUrl" alt="Profile Picture" class="img-thumbnail" style="width:150px; height:150px; object-fit:cover;" />
+        </div>
+        <div class="col-md-9">
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label asp-for="Input.FirstName" class="form-label"></label>
+                    <input asp-for="Input.FirstName" class="form-control" />
+                    <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.LastName" class="form-label"></label>
+                    <input asp-for="Input.LastName" class="form-control" />
+                    <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.PhoneNumber" class="form-label"></label>
+                    <input asp-for="Input.PhoneNumber" class="form-control" />
+                    <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <input asp-for="Input.Email" class="form-control" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Upload New Avatar</label>
+                    <input type="file" asp-for="UploadedImage" class="form-control" />
+                    <span asp-validation-for="UploadedImage" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </div>
+</div>

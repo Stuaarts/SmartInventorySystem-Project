@@ -1,0 +1,197 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using SmartInventorySystem.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    // Busca o usuário logado para, por exemplo, exibir o avatar (se houver)
+    ApplicationUser currentUser = null;
+    if (SignInManager.IsSignedIn(User))
+    {
+        currentUser = await UserManager.GetUserAsync(User);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - SmartInventorySystem</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container d-flex align-items-center">
+            <div class="d-flex align-items-center me-3">
+                <!-- Se o usuário estiver logado e possuir uma ProfilePictureUrl, exibe a imagem -->
+                @if (currentUser != null && !string.IsNullOrEmpty(currentUser.ProfilePictureUrl))
+                {
+                    <img src="@currentUser.ProfilePictureUrl"
+                         alt="Avatar"
+                         style="width: 40px; height: 40px; border-radius:50%; margin-right:10px;">
+                }
+                <!-- Link do Brand / Home -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home">
+                    SmartInventorySystem
+                </a>
+            </div>
+
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Links para clientes -->
+                    @if (User.IsInRole("Customer"))
+                    {
+                        <li class="nav-item">
+                            <a asp-area="Customer" asp-controller="Shop" asp-action="Index" class="nav-link text-light">
+                                Browse Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Customer" asp-controller="Shop" asp-action="Cart" class="nav-link text-light">
+                                My Cart
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Links para sellers -->
+                    @if (User.IsInRole("Seller"))
+                    {
+                        <li class="nav-item">
+                            <a asp-area="Seller" asp-controller="Product" asp-action="Index" class="nav-link text-light">
+                                Products
+                            </a>
+                        </li>
+                        <!-- Novo link para Category, disponível somente para sellers -->
+                        <li class="nav-item">
+                            <a asp-area="Seller" asp-controller="Category" asp-action="Index" class="nav-link text-light">
+                                Category
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Seller" asp-controller="Order" asp-action="Index" class="nav-link text-light">
+                                Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Seller" asp-controller="Product" asp-action="LowStock" class="nav-link text-warning">
+                                ⚠️ Low Stock
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Links para administradores -->
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Admin" asp-action="Index" class="nav-link">
+                                Admin Panel
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Link para o perfil, exibido conforme a role -->
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Manage/Profile">
+                                    My Profile
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Seller"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Manage/Profile">
+                                    My Profile
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Customer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Manage/Profile">
+                                    My Profile
+                                </a>
+                            </li>
+                        }
+                    }
+
+                    <!-- Renderiza o partial _LoginPartial -->
+                    <li class="nav-item">
+                        <partial name="_LoginPartial" />
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container mt-3">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top footer text-muted">
+    <div class="container">
+        &copy; 2025 - SmartInventorySystem -
+        <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastMessage" class="toast align-items-center text-white bg-success border-0"
+         role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastText">
+                Success!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var message = '@TempData["Success"]';
+        var error = '@TempData["Error"]';
+        if (message) {
+            showToast(message, "bg-success");
+        }
+        if (error) {
+            showToast(error, "bg-danger");
+        }
+    });
+
+    function showToast(msg, type) {
+        let toastElement = document.getElementById("toastMessage");
+        let toastText = document.getElementById("toastText");
+        toastText.innerText = msg;
+        toastElement.classList.remove("bg-success", "bg-danger");
+        toastElement.classList.add(type);
+
+        let toast = new bootstrap.Toast(toastElement);
+        toast.show();
+    }
+</script>
+</body>
+</html>
+
+

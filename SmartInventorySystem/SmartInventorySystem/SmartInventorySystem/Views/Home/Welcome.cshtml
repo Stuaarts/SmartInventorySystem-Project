@@ -1,0 +1,116 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Welcome to SmartInventorySystem";
+}
+
+<div class="welcome-container">
+    <div class="welcome-hero bg-primary text-white py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="display-4 fw-bold mb-4">SmartInventorySystem</h1>
+                    <p class="lead mb-4">Streamline your inventory management with our powerful, intuitive solution</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-success btn-lg px-4 py-2">
+                            <i class="bi bi-person-plus me-2"></i>Get Started
+                        </a>
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-light btn-lg px-4 py-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3 mx-auto">
+                            <i class="bi bi-box-seam fs-2"></i>
+                        </div>
+                        <h3 class="h4">Inventory Management</h3>
+                        <p class="text-muted">Track stock levels, manage products, and get low-stock alerts in real-time.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-success bg-gradient text-white rounded-circle mb-3 mx-auto">
+                            <i class="bi bi-cart-check fs-2"></i>
+                        </div>
+                        <h3 class="h4">Order Processing</h3>
+                        <p class="text-muted">Process customer orders efficiently with our streamlined workflow.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-info bg-gradient text-white rounded-circle mb-3 mx-auto">
+                            <i class="bi bi-graph-up fs-2"></i>
+                        </div>
+                        <h3 class="h4">Reporting</h3>
+                        <p class="text-muted">Generate insightful reports to make data-driven business decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="fw-bold mb-4">Why Choose SmartInventorySystem?</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> User-friendly interface</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Real-time inventory tracking</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Multi-user access with role-based permissions</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-primary me-2"></i> Mobile-responsive design</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Secure data protection</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                         alt="Inventory management dashboard" 
+                         class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Ready to Get Started?</h2>
+            <p class="lead text-muted">Join hundreds of businesses managing their inventory efficiently</p>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg px-4 py-2">
+                <i class="bi bi-rocket me-2"></i>Sign Up Now
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .welcome-hero {
+        background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+        padding: 5rem 0;
+        margin-bottom: 3rem;
+        border-radius: 0 0 20px 20px;
+    }
+    
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .welcome-container {
+        min-height: calc(100vh - 56px); /* Adjust for navbar height */
+    }
+</style>

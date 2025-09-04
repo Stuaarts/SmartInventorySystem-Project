@@ -1,0 +1,39 @@
+﻿@model SmartInventorySystem.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h2>Order Details</h2>
+<hr />
+
+<p>Order # @Model.OrderNumber</p>
+<p>Customer: @Model.CustomerName</p>
+<p>Date: @Model.OrderDate.ToLocalTime()</p>
+
+<h4>Order Items</h4>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th class="text-end">Price</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.OrderItems)
+    {
+        <tr>
+            <td>@item.Product.Name</td>
+            <td>@item.Quantity</td>
+            <td class="text-end">@item.Price.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+
+
+<a asp-action="Index" class="btn btn-secondary">Back to Orders</a>
+
+

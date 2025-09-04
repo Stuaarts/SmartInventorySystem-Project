@@ -1,0 +1,17 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# IDE files
+.idea/
+.vscode/
+*.user
+*.DotSettings.user
+
+# VS folders
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/

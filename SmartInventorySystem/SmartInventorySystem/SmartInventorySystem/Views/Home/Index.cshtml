@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Welcome to Your Inventory Management System</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+            <h4>Products</h4>
+            <p>View and manage all products in the inventory.</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary">View Products</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+            <h4>Categories</h4>
+            <p>Manage product categories.</p>
+            <a asp-controller="Category" asp-action="Index" class="btn btn-secondary">View Categories</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+            <h4>Orders</h4>
+            <p>View customer orders and track their status.</p>
+            <a asp-controller="Order" asp-action="Index" class="btn btn-success">View Orders</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+            <h4>Place New Order</h4>
+            <p>Create a new order quickly.</p>
+            <a asp-controller="Order" asp-action="Create" class="btn btn-warning">New Order</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+            <h4>Admin Panel</h4>
+            <p>Admin settings and user management (Future Feature).</p>
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-primary">Admin Panel</a>
+        </div>
+    </div>
+</div>

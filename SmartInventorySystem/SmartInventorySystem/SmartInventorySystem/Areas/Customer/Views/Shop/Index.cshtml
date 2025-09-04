@@ -1,0 +1,172 @@
+﻿@model IEnumerable<SmartInventorySystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Browse Products";
+}
+
+<h2>@ViewData["Title"]</h2>
+<hr />
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="input-group">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search products..." 
+                   aria-label="Search products" aria-describedby="search-button">
+            <button class="btn btn-outline-secondary" type="button" id="search-button">
+                <i class="bi bi-search"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="loadingIndicator" class="text-center mb-3" style="display: none;">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Searching products...</p>
+</div>
+
+<div id="productListContainer">
+    @if (Model == null || !Model.Any())
+    {
+        <p class="text-muted">No products available at the moment.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height:200px; object-fit:cover;">
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">@product.Description</p>
+                            <p class="card-text fw-bold">@product.Price</p>
+                        </div>
+
+                        <div class="card-footer text-end">
+                            <a asp-area="Customer"
+                               asp-controller="Shop"
+                               asp-action="Details"
+                               asp-route-id="@product.Id"
+                               class="btn btn-primary btn-sm">
+                                Details
+                            </a>
+                            <button class="btn btn-success btn-sm add-to-cart" 
+                                    data-product-id="@product.Id">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Search functionality
+            $('#searchInput').on('input', function() {
+                var searchTerm = $(this).val().trim();
+                
+                if (searchTerm.length > 2) {
+                    performSearch(searchTerm);
+                } else if (searchTerm.length === 0) {
+                    // If search is cleared, reload initial products
+                    loadInitialProducts();
+                }
+            });
+
+            $('#search-button').click(function() {
+                var searchTerm = $('#searchInput').val().trim();
+                if (searchTerm.length > 0) {
+                    performSearch(searchTerm);
+                }
+            });
+
+            function performSearch(searchTerm) {
+                $('#loadingIndicator').show();
+                $('#productListContainer').addClass('ajax-disabled');
+                
+                $.ajax({
+                    url: '@Url.Action("SearchProducts", "Shop")',
+                    type: 'GET',
+                    data: { searchTerm: searchTerm },
+                    success: function(result) {
+                        $('#productListContainer').html(result);
+                    },
+                    error: function() {
+                        $('#productListContainer').html(
+                            '<div class="alert alert-danger">Error loading products. Please try again.</div>'
+                        );
+                    },
+                    complete: function() {
+                        $('#loadingIndicator').hide();
+                        $('#productListContainer').removeClass('ajax-disabled');
+                    }
+                });
+            }
+
+            function loadInitialProducts() {
+                $('#loadingIndicator').show();
+                $('#productListContainer').addClass('ajax-disabled');
+                
+                $.ajax({
+                    url: '@Url.Action("Index", "Shop")',
+                    type: 'GET',
+                    success: function(result) {
+                        // Extract just the product list container content
+                        var content = $(result).find('#productListContainer').html();
+                        $('#productListContainer').html(content);
+                    },
+                    complete: function() {
+                        $('#loadingIndicator').hide();
+                        $('#productListContainer').removeClass('ajax-disabled');
+                    }
+                });
+            }
+            
+            $(document).on('click', '.add-to-cart', function() {
+                var button = $(this);
+                var productId = button.data('product-id');
+                
+                button.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...');
+                button.prop('disabled', true);
+                
+                $.ajax({
+                    url: '@Url.Action("AddToCart", "Shop")',
+                    type: 'POST',
+                    data: { productId: productId, quantity: 1 },
+                    success: function(response) {
+                        if (response.success) {
+                            showToast('Product added to cart!', 'bg-success');
+                            // Update cart count in navbar if you have one
+                            updateCartCount(response.cartItemCount);
+                        } else {
+                            showToast(response.message || 'Error adding to cart', 'bg-danger');
+                        }
+                    },
+                    error: function() {
+                        showToast('Error adding to cart', 'bg-danger');
+                    },
+                    complete: function() {
+                        button.html('Add to Cart');
+                        button.prop('disabled', false);
+                    }
+                });
+            });
+
+            function updateCartCount(count) {
+                // Update cart count in navbar if you have this element
+                $('#cart-count').text(count);
+            }
+        });
+    </script>
+}

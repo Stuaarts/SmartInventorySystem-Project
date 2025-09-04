@@ -1,0 +1,36 @@
+﻿@model IEnumerable<SmartInventorySystem.Models.Product>
+
+@if (Model == null || !Model.Any())
+{
+    <p class="text-muted">No products found.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height:200px; object-fit:cover;">
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">@product.Description</p>
+                        <p class="card-text fw-bold">@product.Price.ToString("C")</p>
+                    </div>
+                    <div class="card-footer text-end">
+                        <a asp-area="Customer" 
+                           asp-controller="Shop" 
+                           asp-action="Details" 
+                           asp-route-id="@product.Id" 
+                           class="btn btn-primary btn-sm">
+                            Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

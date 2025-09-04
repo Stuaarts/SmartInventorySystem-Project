@@ -1,0 +1,2 @@
+2025-09-04 08:36:38.064 -04:00 [ERR] An error occurred using the connection to database 'smartinventory-database' on server 'tcp://smartinventory-server.postgres.database.azure.com:5432'.
+2025-09-04 08:37:32.142 -04:00 [ERR] An error occurred using the connection to database 'smartinventory-database' on server 'tcp://smartinventory-server.postgres.database.azure.com:5432'.

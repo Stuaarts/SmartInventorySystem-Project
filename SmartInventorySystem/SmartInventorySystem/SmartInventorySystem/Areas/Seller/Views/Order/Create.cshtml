@@ -1,0 +1,85 @@
+﻿@model SmartInventorySystem.Models.Order
+
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<h2>Create Order</h2>
+
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <h4>Customer Information</h4>
+            <div class="form-group">
+                <label for="CustomerName">Full Name</label>
+                <input asp-for="CustomerName" class="form-control" required placeholder="Enter full name" />
+            </div>
+
+            <div class="form-group">
+                <label for="CustomerEmail">Email Address</label>
+                <input asp-for="CustomerEmail" type="email" class="form-control" required placeholder="Enter email" />
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <h4>Select Products</h4>
+            <div class="product-list">
+                @if (ViewData["Products"] != null)
+                {
+                    @foreach (var product in ViewData["Products"] as List<SmartInventorySystem.Models.Product>)
+                    {
+                        <div class="product-item">
+                            <input type="checkbox" id="product-@product.Id" name="productIds" value="@product.Id" class="form-check-input product-checkbox">
+                            <label for="product-@product.Id">@product.Name - @product.Price.ToString("C")</label>
+                            <input type="number" name="quantities" value="1" min="1" class="form-control-sm quantity-input" disabled placeholder="Qty" />
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-danger">No products available for ordering.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3 w-100">🛒 Place Order</button>
+</form>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const checkboxes = document.querySelectorAll(".product-checkbox");
+        checkboxes.forEach(cb => {
+            cb.addEventListener("change", function () {
+                const quantityInput = this.nextElementSibling.nextElementSibling;
+                quantityInput.disabled = !this.checked;
+                if (!this.checked) quantityInput.value = "1";
+            });
+        });
+    });
+</script>
+
+<style>
+    .product-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .quantity-input {
+        margin-left: 10px;
+        width: 80px;
+    }
+</style>
+

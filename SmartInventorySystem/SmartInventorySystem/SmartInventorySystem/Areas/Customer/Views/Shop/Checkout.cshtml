@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container">
+    <h2>@ViewData["Title"]</h2>
+    <p>Please click the button below to simulate the checkout process. This is a demo so no real payment integration is involved.</p>
+
+    <button id="simulatePayment" class="btn btn-primary">Complete Order</button>
+
+    <div id="checkoutMessage" class="mt-3"></div>
+</div>
+
+<script>
+    document.getElementById("simulatePayment").addEventListener("click", function () {
+        // Simulate a processing delay
+        setTimeout(function () {
+            // Show a success message with Bootstrap alert styling
+            document.getElementById("checkoutMessage").innerHTML = "<div class='alert alert-success'>Thank you for your purchase! Your order was completed successfully.</div>";
+        }, 1000); // 1-second delay
+    });
+</script>
